@@ -1,0 +1,23 @@
+name: Cypress Tests (CI RBS)
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+
+      - name: Execução do Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          # Define o comando para rodar os testes
+          browser: chrome
+          # Se você tiver um comando de build, adicione aqui
+          # build: npm run build 
+          # start: npm start
